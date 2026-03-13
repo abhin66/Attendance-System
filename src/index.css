@@ -1,0 +1,123 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+
+@layer base {
+  :root {
+    --background: 230 25% 97%;
+    --foreground: 230 25% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 230 25% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 230 25% 10%;
+
+    --primary: 245 58% 51%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 230 25% 93%;
+    --secondary-foreground: 230 25% 15%;
+
+    --muted: 230 20% 94%;
+    --muted-foreground: 230 10% 45%;
+
+    --accent: 255 70% 62%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 230 20% 90%;
+    --input: 230 20% 90%;
+    --ring: 245 58% 51%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 245 40% 16%;
+    --sidebar-foreground: 230 30% 90%;
+    --sidebar-primary: 255 70% 65%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 245 35% 22%;
+    --sidebar-accent-foreground: 230 30% 90%;
+    --sidebar-border: 245 30% 25%;
+    --sidebar-ring: 255 70% 65%;
+
+    --gradient-start: 245 58% 51%;
+    --gradient-end: 275 70% 55%;
+    --gradient-accent: 220 80% 56%;
+
+    --glass: 0 0% 100% / 0.7;
+    --glass-border: 0 0% 100% / 0.3;
+
+    --success: 152 60% 45%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-card/70 backdrop-blur-xl border border-white/30 shadow-lg;
+  }
+  .glass-card-strong {
+    @apply bg-card/85 backdrop-blur-2xl border border-white/40 shadow-xl;
+  }
+  .gradient-primary {
+    background: linear-gradient(135deg, hsl(245 58% 51%), hsl(275 70% 55%));
+  }
+  .gradient-accent {
+    background: linear-gradient(135deg, hsl(220 80% 56%), hsl(255 70% 62%));
+  }
+  .gradient-bg {
+    background: linear-gradient(135deg, hsl(245 58% 51% / 0.05), hsl(275 70% 55% / 0.08));
+  }
+  .hover-lift {
+    @apply transition-all duration-300 ease-out;
+  }
+  .hover-lift:hover {
+    @apply -translate-y-1 shadow-xl;
+  }
+  .scan-frame {
+    animation: scan-line 2s ease-in-out infinite;
+  }
+  @keyframes scan-line {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(100%); }
+  }
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .animate-fade-up {
+    animation: fade-up 0.5s ease-out forwards;
+  }
+  .animate-fade-up-delay-1 {
+    animation: fade-up 0.5s ease-out 0.1s forwards;
+    opacity: 0;
+  }
+  .animate-fade-up-delay-2 {
+    animation: fade-up 0.5s ease-out 0.2s forwards;
+    opacity: 0;
+  }
+  .animate-fade-up-delay-3 {
+    animation: fade-up 0.5s ease-out 0.3s forwards;
+    opacity: 0;
+  }
+}
